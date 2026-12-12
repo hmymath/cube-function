@@ -30,6 +30,17 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .slot.big{height:min(86vw,420px)}.slot.small{height:min(56vw,240px)}
 .cube3d,.cube3d canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 .sticky{position:sticky;top:55px;z-index:3;background:var(--bg);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.stick{position:sticky;top:55px;z-index:3;background:var(--bg);padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.stick .slot{height:min(52vw,250px);margin:4px 0 0}
+.stick .two .slot{height:min(40vw,200px)}
+.stick .cap{margin:2px 0 0;font-size:14px}
+.eq{font-size:15px;line-height:1.5;margin:4px 0 0;min-height:3em}
+.eq .math{white-space:normal;overflow-wrap:anywhere}
+.concept{background:var(--soft);border-radius:14px;padding:14px 16px;margin:10px 0 14px}
+.concept b:first-child{color:var(--acc)}
+@media(min-width:1000px){body{font-size:18px}.wrap{max-width:1100px}h1{font-size:56px}h2{font-size:42px}
+.stick .slot{height:44vh}.stick .two .slot{height:38vh}.slot{height:46vh}
+.mv{height:58px;font-size:22px}.btn{min-height:54px;font-size:18px}.eq{font-size:19px}.chip{font-size:18px;min-width:44px}.tabs button{height:44px;font-size:17px}.stick,.sticky{top:61px}}
 .hint{font-size:14px;color:var(--mute);text-align:center;margin:0 0 14px}
 .card{background:var(--soft);border-radius:14px;padding:16px;margin:14px 0}
 .pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
@@ -88,7 +99,7 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 <section class="view" id="v-start">
 <h1>큐브로 배우는 함수</h1>
 <p class="lead">손에 든 큐브를 돌리면서 함수, 합성함수, 역함수를 직접 확인해 봐요. 그다음 큐브 맞추는 법을 배우고, 내 큐브를 입력하면 맞추는 순서도 안내받을 수 있어요.</p>
-<div class="slot big" id="s-start"></div>
+<div class="stick"><div class="slot" id="s-start"></div><p class="eq" id="st-now">아래 버튼을 누르면 돌아갈 면이 반짝이고 화살표가 먼저 나타나요.</p></div>
 <p class="hint">화면 속 큐브를 좌우로 끌면 돌려 볼 수 있어요.</p>
 <div class="card">
 <h3>큐브 잡는 법</h3>
@@ -113,11 +124,10 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 
 <section class="view" id="v-func">
 <h2>큐브 동작은 함수예요</h2>
-<p>큐브의 스티커 자리 54곳을 집합 <span class="math">X</span>라고 해요. R 같은 동작은 X의 각 자리를 X의 한 자리로 보내니까 <span class="math">f : X → X</span>인 함수예요. 두 스티커가 같은 자리로 가지 않고 빈 자리도 생기지 않으니 <b>일대일대응</b>이에요.</p>
-<div class="slot" id="s-func"></div>
+<div class="concept"><p><b>함수 = 한 번 돌리기.</b> R처럼 한 번 돌리면 모든 스티커가 정해진 새 자리로 가요. 그래서 큐브 동작 하나가 함수예요.</p>
+<p class="small" style="margin:0">스티커 자리 54곳의 집합을 X라고 하면 R은 f : X → X이고, 두 스티커가 같은 자리로 가지 않으니 일대일대응이에요.</p></div>
+<div class="stick"><div class="slot" id="s-func"></div><div class="eq" id="eq-func"></div></div>
 <div class="pad" id="pad-func"></div>
-<div class="log" id="f-log"></div>
-<p class="small" style="margin-top:8px">기호 주의: <b>R 다음 U</b>를 하면 <span class="math">U∘R</span>로 써요. (U∘R)(x) = U(R(x))이니까 오른쪽에 있는 R이 먼저예요.</p>
 <div class="row"><button class="btn ghost" id="f-reset">처음 상태로</button></div>
 <div class="card">
 <h3>미션 1. R을 몇 번 하면 처음으로 돌아올까요?</h3>
@@ -127,20 +137,21 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 </div>
 <div class="card">
 <h3>미션 2. R U R′ U′를 한 묶음으로 하면?</h3>
-<p>네 동작을 합성한 함수 g = U′∘R′∘U∘R을 몇 번 반복하면 처음 상태가 될까요?</p>
+<p>네 동작을 차례로 돌린 것, 즉 네 함수의 합성 U′∘R′∘U∘R을 몇 번 반복하면 처음 상태가 될까요?</p>
 <div class="row"><button class="btn" id="m2">한 묶음 더</button><span class="out" id="m2-n"></span></div>
 <p class="out good" id="m2-out"></p>
 </div>
 </section>
 
 <section class="view" id="v-comp">
-<h2>합성함수의 교환법칙</h2>
-<p>순서를 바꿔도 결과가 같을까요? 두 큐브에 같은 두 동작을 <b>순서만 바꿔서</b> 해 봐요.</p>
+<h2>합성: 차례로 돌리기</h2>
+<div class="concept"><p style="margin:0"><b>합성 = 차례로 돌리기.</b> f = R, g = U일 때 R을 돌리고 이어서 U를 돌리면 <span class="math">g∘f = U∘R</span>이에요. 먼저 한 R이 오른쪽에 와요.</p></div>
+<p>그럼 순서를 바꾸면 결과가 같을까요? 두 큐브에 같은 두 동작을 <b>순서만 바꿔서</b> 해 봐요.</p>
 <div class="row" id="pairs"></div>
-<div class="two">
+<div class="stick"><div class="two">
 <div><div class="slot" id="s-a"></div><p class="cap" id="cap-a"></p></div>
 <div><div class="slot" id="s-b"></div><p class="cap" id="cap-b"></p></div>
-</div>
+</div></div>
 <div class="row"><button class="btn" id="c-run">두 큐브 동시에 실행</button><button class="btn ghost" id="c-reset">처음 상태로</button></div>
 <p class="out" id="c-out"></p>
 <div class="card">
@@ -151,13 +162,13 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 </section>
 
 <section class="view" id="v-inv">
-<h2>역함수: 되돌리는 순서</h2>
-<p>R의 역함수는 R′예요. R을 하고 R′를 하면 처음으로 돌아오죠. 그럼 두 동작을 합성한 것은 어떻게 되돌릴까요?</p>
-<div class="slot" id="s-inv"></div>
+<h2>역함수: 거꾸로 돌리기</h2>
+<div class="concept"><p style="margin:0"><b>역함수 = 거꾸로 돌리기.</b> R을 반대 방향으로 돌리는 R′가 R의 역함수예요. R 다음 R′를 하면 처음 상태로 돌아와요(<span class="math">R′∘R = I</span>).</p></div>
+<p>그럼 두 동작을 합성한 것은 어떻게 되돌릴까요?</p>
+<div class="stick"><div class="slot" id="s-inv"></div><div class="eq" id="eq-inv"></div></div>
 <div class="row"><button class="btn" id="i-start">① R 다음 U 실행하기</button></div>
 <p>② 이제 아래 버튼으로 처음 상태로 되돌려 보세요.</p>
 <div class="pad four" id="pad-inv"></div>
-<div class="log" id="i-log"></div>
 <p class="out" id="i-out"></p>
 <div class="card">
 <h3>두 가지 방법 비교</h3>
@@ -171,22 +182,22 @@ select{height:38px;border-radius:10px;border:1px solid var(--line);background:va
 
 <section class="view" id="v-solve">
 <h2>큐브 맞추는 법 7단계</h2>
-<div class="sticky"><div class="slot small" id="s-solve"></div>
-<div class="speed"><span id="sv-prog"></span><label for="spd">속도</label><select id="spd"><option value="520">느리게</option><option value="300" selected>보통</option><option value="160">빠르게</option></select></div></div>
+<div class="stick"><div class="slot" id="s-solve"></div>
+<div class="eq" id="sv-prog"></div>
+<div class="speed"><label for="spd">속도</label><select id="spd"><option value="520">느리게</option><option value="300" selected>보통</option><option value="160">빠르게</option></select></div></div>
 <div class="card">
-<p><b>공식은 여러 동작을 합성한 하나의 함수</b>예요. 아래 단계마다 <b>예시 상황</b>을 만들면 화면 큐브가 그 단계 상황이 돼요. 이 상황은 사실 <b>공식의 역함수를 먼저 적용해서</b> 만든 거예요. 그래서 공식을 실행하면 <span class="math">f∘f⁻¹ = I</span>, 처음 상태로 돌아와요.</p>
-<p class="small">모든 단계는 초록 면이 앞, 노란 면이 위인 상태에서 시작해요.</p>
+<p><b>공식은 여러 동작을 차례로 돌리는 것, 즉 여러 함수의 합성</b>이에요. 단계마다 <b>예시 상황 만들기</b>를 누른 뒤 <b>다음 동작</b>을 한 번씩 누르면서 손의 큐브로 따라 해요.</p>
+<p class="small" style="margin:0">예시 상황은 공식을 거꾸로 돌려서(역함수로) 만든 상태라서, 공식을 끝까지 하면 처음 상태로 돌아와요. 모든 단계는 초록 면이 앞, 노란 면이 위인 상태에서 시작해요.</p>
 </div>
 <div id="steps"></div>
 </section>
 
 <section class="view" id="v-free">
 <h2>자유 연습</h2>
-<p>마음대로 섞고 돌려 봐요. 되돌리기는 마지막 동작의 역함수를 적용해요.</p>
-<div class="slot" id="s-free"></div>
+<p>마음대로 섞고 돌려 봐요. 되돌리기는 마지막 동작을 거꾸로 돌려요(역함수).</p>
+<div class="stick"><div class="slot" id="s-free"></div><div class="eq" id="eq-free"></div></div>
 <div class="pad" id="pad-free"></div>
 <div class="row"><button class="btn" id="fr-mix">섞기</button><button class="btn ghost" id="fr-undo">되돌리기</button><button class="btn ghost" id="fr-reset">처음 상태로</button></div>
-<div class="log" id="fr-log"></div>
 <p class="out good" id="fr-out"></p>
 </section>
 
@@ -413,7 +424,7 @@ class Cube{
     this.scene.add(new THREE.AmbientLight(0xffffff,0.78));
     const dl=new THREE.DirectionalLight(0xffffff,0.42);dl.position.set(3,6,7);this.scene.add(dl);
     this.view=new THREE.Group();this.scene.add(this.view);
-    this.queue=[];this.anim=null;this.afterAnim=null;this.dirty=true;this.cubies=[];
+    this.queue=[];this.anim=null;this.afterAnim=null;this.dirty=true;this.cubies=[];this.epoch=0;this.pre=420;
     const body=new THREE.MeshLambertMaterial({color:0x15171c});
     const boxG=new THREE.BoxGeometry(0.97,0.97,0.97),stG=new THREE.PlaneGeometry(0.84,0.84);
     this.stickers=[];
@@ -429,7 +440,7 @@ class Cube{
       if(z===-1)add('B',0,0,-.49,0,Math.PI);
       g.position.set(x,y,z);g.userData.home=[x,y,z];this.view.add(g);this.cubies.push(g);
     }
-    this.setView(-0.62,0.5);
+    this.buildArrow();this.setView(-0.62,0.5);
     const cv=this.renderer.domElement;let drag=null;
     cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
     cv.addEventListener('pointermove',e=>{if(!drag)return;this.setView(drag.yaw+(e.clientX-drag.x)*0.01,drag.pitch+(e.clientY-drag.y)*0.01)});
@@ -440,35 +451,54 @@ class Cube{
   setView(yaw,pitch){this.yaw=yaw;this.pitch=Math.max(-1.45,Math.min(1.45,pitch));this.view.rotation.set(this.pitch,this.yaw,0);this.dirty=true}
   resize(){const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);const a=w/h;this.camera.aspect=a;this.camera.position.z=a<1?11/a:11;this.camera.updateProjectionMatrix();this.dirty=true}
   mount(slot){slot.appendChild(this.el);this.resize()}
-  turn(m,animate=true){return new Promise(res=>{this.queue.push({m,animate,res});this.next()})}
-  play(seq,animate=true,onEach){return Promise.all(seq.map((m,i)=>this.turn(m,animate).then(()=>{if(onEach)onEach(i)})))}
+  buildArrow(){
+    const mat=new THREE.MeshBasicMaterial({color:0xff2d55,side:THREE.DoubleSide,depthTest:false,transparent:true,opacity:.92});
+    const R=1.05,A=Math.PI*1.35;
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(R,.075,8,48,A),mat);
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(.21,.44,18),mat);
+    cone.position.set(R*Math.cos(A),R*Math.sin(A),0);cone.rotation.z=A;
+    this.arrowIn=new THREE.Group();this.arrowIn.add(arc,cone);this.arrowIn.rotation.z=Math.PI*.35;
+    this.arrow=new THREE.Group();this.arrow.add(this.arrowIn);this.arrow.visible=false;
+    arc.renderOrder=cone.renderOrder=10;this.view.add(this.arrow);
+  }
+  showArrow(m){
+    const n=NRM[m[0]];this.arrow.position.set(n[0]*1.62,n[1]*1.62,n[2]*1.62);
+    this.arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(...n));
+    this.arrowIn.scale.x=m.endsWith("'")?1:-1;this.arrow.visible=true;
+  }
+  turn(m,animate=true){return new Promise(res=>{this.queue.push({m,animate,res,ep:this.epoch});this.next()})}
+  play(seq,animate=true,onEach){const ep=this.epoch;return Promise.all(seq.map((m,i)=>this.turn(m,animate).then(ok=>{if(ok&&onEach&&ep===this.epoch)onEach(i);return ok}))).then(r=>r.every(Boolean))}
   next(){
     if(this.anim||!this.queue.length)return;
-    const {m,animate,res}=this.queue.shift();
+    const {m,animate,res,ep}=this.queue.shift();
+    if(ep!==this.epoch){res(false);this.next();return}
     const [axis,layer,dir]=AX[m[0]];
     const amt=m.endsWith("'")?-1:m.endsWith('2')?2:1;
     const angle=dir*amt*Math.PI/2;
     const pivot=new THREE.Object3D();this.view.add(pivot);
     const sel=this.cubies.filter(c=>Math.round(c.position[axis])===layer);
     sel.forEach(c=>pivot.attach(c));
-    const dur=animate?speed*(amt===2?1.5:1):0,t0=performance.now();
+    const glow=v=>sel.forEach(c=>c.children.forEach(t=>{if(t.userData.f)t.material.emissive.setHex(v)}));
+    const pre=animate?this.pre:0;
+    if(animate){this.showArrow(m);glow(0x3a3a3a)}
+    const dur=animate?speed*(amt===2?1.5:1):0,t0=performance.now()+pre;
     this.anim={step:now=>{
-      const p=dur?Math.min(1,(now-t0)/dur):1;
+      const p=dur?Math.max(0,Math.min(1,(now-t0)/dur)):1;
       const e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
       pivot.rotation[axis]=angle*e;
       if(p>=1){
         pivot.updateMatrixWorld(true);
         sel.forEach(c=>{this.view.attach(c);c.position.set(Math.round(c.position.x),Math.round(c.position.y),Math.round(c.position.z));snap(c)});
-        this.view.remove(pivot);this.anim=null;this.dirty=true;
+        this.view.remove(pivot);this.anim=null;this.dirty=true;this.arrow.visible=false;glow(0);
         if(this.afterAnim){const f=this.afterAnim;this.afterAnim=null;f()}
-        res();this.next();
+        res(ep===this.epoch);this.next();
       }
     }};
     if(!dur)this.anim.step(performance.now());
   }
   reset(){
-    this.queue.length=0;
-    const doit=()=>{this.cubies.forEach(c=>{c.position.set(...c.userData.home);c.quaternion.identity()});this.stickers.forEach(t=>t.material.color.set(FC[t.userData.f]));this.dirty=true};
+    this.epoch++;const q=this.queue.splice(0);q.forEach(it=>it.res(false));
+    const doit=()=>{this.cubies.forEach(c=>{c.position.set(...c.userData.home);c.quaternion.identity()});this.stickers.forEach(t=>{t.material.color.set(FC[t.userData.f]);t.material.emissive.setHex(0)});this.arrow.visible=false;this.dirty=true};
     if(this.anim)this.afterAnim=doit;else doit();
   }
   paint(arr){
@@ -493,30 +523,45 @@ const say=(sel,t,cls)=>{const o=$(sel);o.textContent=t;o.classList.remove('good'
 
 const main=new Cube(),side=new Cube();
 
+const FN={R:'오른쪽',L:'왼쪽',U:'윗',D:'아랫',F:'앞',B:'뒷'};
+const DIR={'':'시계 방향 90°',"'":'반시계 방향 90°','2':'180°'};
+const mdesc=m=>`${FN[m[0]]} 면 ${DIR[m.slice(1)]}`;
+function eqDraw(sel,seq,hint){
+  const el=$(sel),n=seq.length;
+  if(!n){el.innerHTML=`<span class="small">${hint||'버튼을 눌러 돌려 보세요. 돌린 순서와 식이 여기에 쌓여요.'}</span>`;return}
+  let note;
+  if(n>=2&&inv(seq[n-1])===seq[n-2])note=`${pr(seq[n-1])}는 ${pr(seq[n-2])}를 거꾸로 돌린 것(역함수) → ${pr(seq[n-1])}∘${pr(seq[n-2])} = I, 서로 지워져요`;
+  else if(n===1)note=`한 번 돌리기 = 함수 ${pr(seq[0])} 하나`;
+  else if(n===2)note=`차례로 돌리기 = 합성. f = ${pr(seq[0])}, g = ${pr(seq[1])}일 때 g∘f = ${pr(seq[1])}∘${pr(seq[0])}`;
+  else note=`${n}개 함수를 차례로 합성했어요`;
+  el.innerHTML=`<div>돌린 순서 <b>${(n>8?'… ':'')+seq.slice(-8).map(pr).join(' → ')}</b> · 식 <span class="math">${comp(seq)}</span></div><div class="small">${note}</div>`;
+}
+
 /* 시작 */
-pad($('#pad-start'),BASIC,m=>{say('#st-out','');main.turn(m)});
-$('#st-reset').onclick=()=>{main.reset();say('#st-out','')};
+pad($('#pad-start'),BASIC,m=>{say('#st-out','');$('#st-now').textContent=`${pr(m)}: ${mdesc(m)}`;main.turn(m)});
+$('#st-reset').onclick=()=>{main.reset();say('#st-out','');$('#st-now').textContent='처음 상태예요.'};
 $('#st-demo').onclick=async()=>{
-  main.reset();const mix=['R','U',"F'",'L','D2','B'];
-  say('#st-out','섞는 중: '+mix.map(pr).join(' → '));
-  await main.play(mix);await wait(500);
-  const back=invSeq(mix);say('#st-out','되돌리는 중(역함수): '+back.map(pr).join(' → '));
-  await main.play(back);say('#st-out','처음 상태로 돌아왔어요. 어떻게 되돌렸는지는 4번째 단계에서 배워요.');
+  main.reset();const mix=['R','U',"F'",'L','D2','B'];main.pre=150;
+  say('#st-out','섞는 중: '+mix.map(pr).join(' → '));$('#st-now').textContent='섞는 중…';
+  if(!await main.play(mix)){main.pre=420;return}await wait(500);
+  const back=invSeq(mix);say('#st-out','되돌리는 중(거꾸로 돌리기 = 역함수): '+back.map(pr).join(' → '));$('#st-now').textContent='거꾸로, 나중 것부터 되돌리는 중…';
+  const ok=await main.play(back);main.pre=420;if(!ok)return;
+  say('#st-out','처음 상태로 돌아왔어요. 어떻게 되돌렸는지는 "역함수" 화면에서 배워요.');$('#st-now').textContent='처음 상태로 돌아왔어요.';
 };
 
 /* 함수 */
 const fLog=[];let mission=null,mCount=0;
-const fShow=()=>{$('#f-log').textContent=fLog.length?'한 동작: '+fLog.slice(-10).map(pr).join(' → ')+'   ·   함수로 쓰면 '+comp(fLog):'아직 아무 동작도 하지 않았어요.'};
+const fShow=()=>eqDraw('#eq-func',fLog);
 function fReset(){main.reset();fLog.length=0;mission=null;mCount=0;fShow();['#m1-n','#m2-n','#m1-out','#m2-out'].forEach(s=>say(s,''))}
 pad($('#pad-func'),BASIC,m=>{mission=null;fLog.push(m);fShow();main.turn(m)});
 $('#f-reset').onclick=fReset;
 function missionRun(id,seq,done){
   if(mission!==id){fReset();mission=id}
   mCount++;const n=mCount;fLog.push(...seq);fShow();say(`#${id}-n`,n+'번');say(`#${id}-out`,'');
-  main.play(seq).then(()=>{if(mission===id&&n===mCount&&main.solved()){say(`#${id}-out`,done(n),'good');mission=null;mCount=0}});
+  main.play(seq).then(ok=>{if(ok&&mission===id&&n===mCount&&main.solved()){say(`#${id}-out`,done(n),'good');mission=null;mCount=0}});
 }
 $('#m1').onclick=()=>missionRun('m1',['R'],n=>`R을 ${n}번 합성하니 처음 상태! R∘R∘R∘R = I (항등함수)`);
-$('#m2').onclick=()=>missionRun('m2',['R','U',"R'","U'"],n=>`${n}번 반복하니 처음 상태! g를 ${n}번 합성하면 항등함수예요. 이 공식은 맞추는 법 2단계에서 다시 나와요.`);
+$('#m2').onclick=()=>missionRun('m2',['R','U',"R'","U'"],n=>`${n}번 반복하니 처음 상태! 이 묶음을 ${n}번 합성하면 항등함수예요. 이 공식은 맞추는 법 2단계에서 다시 나와요.`);
 
 /* 합성 */
 const PAIRS=[['R','U'],['R','L'],['F','R']];let pair=PAIRS[0];
@@ -528,28 +573,31 @@ function cReset(){main.reset();side.reset();say('#c-out','')}
 $('#c-reset').onclick=cReset;
 $('#c-run').onclick=async()=>{
   cReset();const [a,b]=pair;say('#c-out','실행 중…');
-  await Promise.all([main.play([a,b]),side.play([b,a])]);
+  const r=await Promise.all([main.play([a,b]),side.play([b,a])]);if(!r.every(Boolean))return;
   if(main.sig()===side.sig())say('#c-out',`결과가 같아요. 이 경우엔 ${b}∘${a} = ${a}∘${b}`,'good');
   else say('#c-out',`결과가 달라요! ${b}∘${a} ≠ ${a}∘${b}`,'bad');
 };
 
 /* 역함수 */
 const iLog=[];let iReady=false;
-const iShow=()=>{$('#i-log').textContent=iReady?(iLog.length?'되돌린 동작: '+iLog.map(pr).join(' → '):'R 다음 U를 한 상태예요. 되돌려 보세요.'):'먼저 ①번 버튼을 눌러요.'};
+const iShow=()=>eqDraw('#eq-inv',iLog,'먼저 ①번 버튼으로 R 다음 U를 해요.');
 function iReset(){main.reset();iLog.length=0;iReady=false;iShow();say('#i-out','');say('#i-tout','')}
-$('#i-start').onclick=async()=>{main.reset();iLog.length=0;iReady=false;say('#i-out','');iShow();await main.play(['R','U']);iReady=true;iShow()};
+$('#i-start').onclick=async()=>{main.reset();iLog.length=0;iReady=false;say('#i-out','');say('#i-tout','');iLog.push('R','U');iShow();
+  if(!await main.play(['R','U']))return;iReady=true;say('#i-out','R 다음 U를 한 상태예요(U∘R). 거꾸로 돌려서 되돌려 보세요.')};
 pad($('#pad-inv'),['R',"R'",'U',"U'"],m=>{
   if(!iReady){say('#i-out','먼저 ①번 버튼으로 R 다음 U를 해요.','bad');return}
   iLog.push(m);iShow();const n=iLog.length;
-  main.turn(m).then(()=>{if(n!==iLog.length)return;
-    if(main.solved()){say('#i-out',`성공! ${iLog.map(pr).join(' → ')}로 처음 상태가 됐어요.`,'good');iReady=false}
-    else if(n>=2)say('#i-out','아직 아니에요. 처음 상태로 돌아가려면 ①번을 다시 눌러 시작해요.','bad');
+  main.turn(m).then(ok=>{if(!ok||n!==iLog.length)return;
+    const mine=iLog.slice(2);
+    if(main.solved()){say('#i-out',`성공! ${mine.map(pr).join(' → ')}로 처음 상태가 됐어요. 나중에 한 U부터 거꾸로 돌렸죠?`,'good');iReady=false}
+    else if(mine.length>=2)say('#i-out','아직 아니에요. ①번을 다시 눌러 처음부터 해 봐요.','bad');
     else say('#i-out','')});
 });
 async function iTry(seq,el){
-  say('#i-out','');iReady=false;iLog.length=0;iShow();
+  say('#i-out','');iReady=false;iLog.length=0;iLog.push('R','U');iShow();
   await main.setState(['R','U']);say(el,'R 다음 U 상태에서 '+seq.map(pr).join(' → ')+' 실행 중…');await wait(400);
-  await main.play(seq);
+  iLog.push(...seq);iShow();
+  if(!await main.play(seq))return;
   if(main.solved())say(el,seq.map(pr).join(' → ')+': 처음 상태로 돌아왔어요!','good');
   else say(el,seq.map(pr).join(' → ')+': 처음 상태가 아니에요.','bad');
 }
@@ -582,29 +630,38 @@ const STEPS=[
 ];
 $('#steps').innerHTML=STEPS.map((s,si)=>`<div class="card"><h3><span class="step-n">${si+1}</span>${s.t}</h3>
 <p><b>목표</b> ${s.goal}</p><p>${s.how}</p>
-${s.algs.map((a,ai)=>`<p style="margin:10px 0 0"><b>${a.name}</b></p><div class="chips" id="ch${si}_${ai}">${P(a.seq).map(m=>`<span class="chip">${pr(m)}</span>`).join('')}</div>
-<div class="row"><button class="btn ghost" data-s="${si}" data-a="${ai}" data-x="setup">예시 상황 만들기</button><button class="btn" data-s="${si}" data-a="${ai}" data-x="play">공식 실행</button></div>`).join('')}
+${s.algs.map((a,ai)=>`<p style="margin:10px 0 0"><b>${a.name}</b></p><div class="chips" id="ch${si}_${ai}">${algPlay(a).map(m=>`<span class="chip">${pr(m)}</span>`).join('')}</div>
+<div class="row"><button class="btn ghost" data-s="${si}" data-a="${ai}" data-x="setup">예시 상황 만들기</button><button class="btn" data-s="${si}" data-a="${ai}" data-x="next">다음 동작</button><button class="btn ghost" data-s="${si}" data-a="${ai}" data-x="auto">자동 재생</button></div>`).join('')}
 <p class="small" style="margin:6px 0 0">수학 연결: ${s.math}</p></div>`).join('');
-const algPlay=a=>a.full?P(a.full):rep(P(a.seq),a.play||1);
-let runId=0;
+function algPlay(a){return a.full?P(a.full):rep(P(a.seq),a.play||1)}
+let runId=0,S=null;
+function solveDraw(){
+  document.querySelectorAll('#steps .chip').forEach(c=>c.classList.remove('hit','done'));
+  const el=$('#sv-prog');
+  if(!S){el.innerHTML='<span class="small">단계 카드에서 <b>예시 상황 만들기</b>를 누르고, <b>다음 동작</b>을 한 번씩 누르며 따라 해요.</span>';return}
+  const chips=[...$(`#ch${S.si}_${S.ai}`).children];
+  chips.forEach((c,i)=>{c.classList.toggle('done',i<S.p);c.classList.toggle('hit',i===S.p)});
+  const L=S.seq.length,t=STEPS[S.si].t;
+  if(S.p<L){const m=S.seq[S.p];el.innerHTML=`<div>${S.si+1}단계 ${t} · <b>${S.p+1} / ${L}</b></div><div>다음 동작 <b style="font-size:1.25em">${pr(m)}</b> ${mdesc(m)}</div>`}
+  else el.innerHTML=`<div><b>완성!</b> ${t} 공식을 끝까지 했어요.</div><div class="small">공식(여러 함수의 합성)을 끝까지 적용해서 처음 상태로 돌아왔어요.</div>`;
+}
+async function solveSetup(si,ai){const seq=algPlay(STEPS[si].algs[ai]);runId++;S={si,ai,seq,p:0};await main.setState(invSeq(seq));solveDraw()}
 $('#steps').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-x]');if(!b)return;
-  const a=STEPS[+b.dataset.s].algs[+b.dataset.a],seq=algPlay(a),setup=invSeq(seq),id=++runId;
-  const chips=[...$(`#ch${b.dataset.s}_${b.dataset.a}`).children];chips.forEach(c=>c.classList.remove('hit'));
-  await main.setState(setup);$('#sv-prog').textContent='예시 상황이에요';
-  if(b.dataset.x!=='play')return;
-  await wait(600);if(id!==runId)return;
-  const base=P(a.seq),L=base.length;let k=0;
-  await main.play(seq,true,i=>{if(id!==runId)return;$('#sv-prog').textContent=`${i+1} / ${seq.length}`;
-    const m=seq[i];if(base[k%L]===m){chips.forEach(c=>c.classList.remove('hit'));chips[k%L].classList.add('hit');k++}});
-  if(id===runId){$('#sv-prog').textContent=main.solved()?'완성!':'';chips.forEach(c=>c.classList.remove('hit'))}
+  const si=+b.dataset.s,ai=+b.dataset.a,x=b.dataset.x,active=S&&S.si===si&&S.ai===ai;
+  if(x==='setup'){await solveSetup(si,ai);$('#sv-prog').scrollIntoView({block:'nearest'});return}
+  if(!active||S.p>=S.seq.length&&x==='auto'){await solveSetup(si,ai);if(x==='next')return;await wait(500)}
+  if(x==='next'){if(S.p>=S.seq.length)return;runId++;main.turn(S.seq[S.p]);S.p++;solveDraw();return}
+  const id=++runId;main.pre=120;
+  while(S&&S.p<S.seq.length&&id===runId){const ok=await main.turn(S.seq[S.p]);if(!ok||id!==runId)break;S.p++;solveDraw()}
+  main.pre=420;
 });
 $('#spd').onchange=e=>{speed=+e.target.value};
 
 /* 자유 연습 */
 const hist=[];let frTouched=false;
-const frShow=()=>{$('#fr-log').textContent=hist.length?hist.length+'개 동작: '+hist.slice(-14).map(pr).join(' ')+(hist.length>14?' …':''):'아직 아무 동작도 하지 않았어요.'};
-const frCheck=()=>{say('#fr-out',frTouched&&main.solved()?'다 맞췄어요!':'','good')};
+const frShow=()=>eqDraw('#eq-free',hist);
+const frCheck=ok=>{if(ok!==false)say('#fr-out',frTouched&&main.solved()?'다 맞췄어요!':'','good')};
 pad($('#pad-free'),[...BASIC,'R2','L2','U2','D2','F2','B2'],m=>{frTouched=true;hist.push(m);frShow();main.turn(m).then(frCheck)});
 $('#fr-mix').onclick=()=>{main.reset();hist.length=0;frTouched=true;let last='';const mix=[];
   while(mix.length<20){const f='RLUDFB'[Math.floor(Math.random()*6)];if(f===last)continue;last=f;mix.push(f+['',"'",'2'][Math.floor(Math.random()*3)])}
@@ -686,7 +743,7 @@ function gDraw(){
 $('#g-next').onclick=()=>{gRun++;if(G.p>=G.flat.length)return;main.turn(G.flat[G.p].m);G.p++;gDraw()};
 $('#g-prev').onclick=()=>{gRun++;if(!G.p)return;G.p--;main.turn(inv(G.flat[G.p].m));gDraw()};
 $('#g-auto').onclick=async()=>{const id=++gRun;const cur=G.flat[G.p];if(!cur)return;const si=cur.si;
-  while(G.p<G.flat.length&&G.flat[G.p].si===si&&id===gRun){await main.turn(G.flat[G.p].m);if(id!==gRun)break;G.p++;gDraw()}};
+  main.pre=120;while(G.p<G.flat.length&&G.flat[G.p].si===si&&id===gRun){const ok=await main.turn(G.flat[G.p].m);if(!ok||id!==gRun)break;G.p++;gDraw()}main.pre=420};
 $('#g-stages').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;gRun++;const [si,mi]=c.id.slice(2).split('_').map(Number);const target=G.flat.findIndex(x=>x.si===si&&x.mi===mi);
   main.paint(CS.apply(mine,G.flat.slice(0,target).map(x=>x.m)));G.p=target;gDraw()});
 $('#g-restart').onclick=()=>{gRun++;G.p=0;main.paint(mine);gDraw()};
@@ -699,7 +756,7 @@ const VIEWS=[
  {id:'func',name:'함수',slot:'#s-func',enter:fReset},
  {id:'comp',name:'합성',slot:'#s-a',enter:()=>{side.mount($('#s-b'));cShow();cReset()}},
  {id:'inv',name:'역함수',slot:'#s-inv',enter:iReset},
- {id:'solve',name:'맞추는 법',slot:'#s-solve',enter:()=>{$('#sv-prog').textContent=''}},
+ {id:'solve',name:'맞추는 법',slot:'#s-solve',enter:()=>{S=null;solveDraw()}},
  {id:'free',name:'자유 연습',slot:'#s-free',enter:()=>{hist.length=0;frTouched=false;frShow();say('#fr-out','')}},
  {id:'mine',name:'내 큐브 풀기',slot:'#s-mine',enter:()=>{gRun++;inputMode()}},
  {id:'end',name:'마무리',slot:null,enter:()=>{}}
@@ -711,7 +768,7 @@ function go(id,fromHash){
   const i=Math.max(0,VIEWS.findIndex(v=>v.id===id));if(i===cur)return;cur=i;const v=VIEWS[i];
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v.id));
   [...$('#tabs').children].forEach(b=>{const on=b.dataset.v===v.id;b.setAttribute('aria-current',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});
-  runId++;gRun++;main.reset();main.setView(-0.62,0.5);if(v.slot)main.mount($(v.slot));v.enter();
+  runId++;gRun++;main.pre=420;main.reset();main.setView(-0.62,0.5);if(v.slot)main.mount($(v.slot));v.enter();
   $('#prev').style.visibility=i?'visible':'hidden';$('#next').textContent=i<VIEWS.length-1?'다음: '+VIEWS[i+1].name:'처음으로';
   if(!fromHash){try{history.replaceState(null,'','#'+v.id)}catch(_){}}
   window.scrollTo(0,0);
